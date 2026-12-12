@@ -203,7 +203,7 @@ function scenarioCalc(){
 }
 function incomeCalc(){
  const c=val("iCapital"),r=val("iReturn"),g=val("iGoal");
- if(![c,r,g].every(Number.is)||c<0||r< -100||r>100||g<0){report("incomeResult",'<div class="note">Enter capital, return between -100% and +100%, and a non-negative monthly goal.</div>');return}
+ if(![c,r,g].every(Number.isFinite)||c<0||r< -100||r>100||g<0){report("incomeResult",'<div class="note">Enter capital, return between -100% and +100%, and a non-negative monthly goal.</div>');return}
  const annual=c*r/100,month=annual/12,need=r>0?g*12/(r/100):NaN;
  report("incomeResult",'<div class="divider"></div><div class="grid three">'+metric("Illustrative annual result",money(annual),"Before tax and expenses",annual>=0?"positive":"negative")+
  metric("Monthly arithmetic equivalent",money(month),"Not actual monthly income",month>=0?"positive":"negative")+
