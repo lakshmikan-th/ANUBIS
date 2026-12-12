@@ -129,7 +129,7 @@ function paper(){
  panel("Holdings and cost basis",active.length?'<div class="tablewrap"><table><thead><tr><th>Stock</th><th>Qty</th><th class="right">Avg cost</th><th class="right">Value</th><th class="right">Unrealised</th></tr></thead><tbody>'+
  active.map(([sym,h])=>{const v=h.qty*stock(sym).price,g=v-h.cost;return '<tr><td>'+sym+'</td><td>'+h.qty+'</td><td class="right">'+money(h.cost/h.qty)+'</td><td class="right">'+money(v)+'</td><td class="right '+(g>=0?"positive":"negative")+'">'+money(g)+'</td></tr>'}).join("")+'</tbody></table></div>':'<div class="empty">No paper holdings. Try a virtual trade to see how the portfolio behaves.</div>')+'</div>'+
  panel("Paper transaction ledger",p.ledger.length?'<div class="tablewrap"><table><thead><tr><th>Time</th><th>Action</th><th>Symbol</th><th class="right">Qty</th><th class="right">Price</th><th class="right">Fee</th></tr></thead><tbody>'+p.ledger.slice().reverse().map(t=>'<tr><td>'+safeText(new Date(t.at).toLocaleString("en-IN"))+'</td><td class="'+(t.side==="BUY"?"positive":"warn")+'">'+t.side+'</td><td>'+t.symbol+'</td><td class="right">'+t.qty+'</td><td class="right">'+money(t.price)+'</td><td class="right">'+money(t.fee)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No transactions yet.</div>')+
- '<div class="actions">'+button("Export demo data","export")+button("Reset demo portfolio and journal","reset","danger")+'</div><p class="mini">Your local browser holds these demo records. They are not encrypted or suitable for confidential financial information. Exporting and clearing data is your responsibility.</p>');
+ '<div class="actions">'+button("Export demo data","export")+button("Reset demo portfolio and journal","reset","danger")+'</div><p class="mini">Your local browser holds these demo records. They are not encrypted or suitable for confidential financial information. Exporting and clearing data is your responsibility.</p>';
 }
 function income(){
  return '<p class="intro">Translate income goals into capital requirements. Illustrative annual returns do not imply monthly payouts or guaranteed earnings.</p>'+
@@ -147,7 +147,7 @@ function journal(){
  button("Save research note","saveJournal","primary")+
  '<div class="note">Notes are saved only in your browser storage, which is not encrypted. Do not enter passwords, account details, or sensitive financial information.</div>')+
  panel("Past research notes",state.journal.length?state.journal.slice().reverse().map(j=>'<article class="journal-card"><div class="mini">'+safeText(new Date(j.at).toLocaleString("en-IN"))+' · '+safeText(j.symbol)+' · '+safeText(j.status)+'</div><strong>Investment reasoning</strong><p>'+safeText(j.thesis)+'</p><strong>Contradictory evidence</strong><p>'+safeText(j.counter)+'</p>'+button("Delete note","deleteJournal","ghost",'data-id="'+safeText(j.id)+'"')+'</article>').join(""):'<div class="empty">No research notes yet. Write one to begin building a decision history.</div>')+
- '<div class="actions">'+button("Export notes and demo portfolio","export")+'</div>');
+ '<div class="actions">'+button("Export notes and demo portfolio","export")+'</div>';
 }
 function audit(){
  return '<p class="intro">ANUBIS must earn the right to present investment predictions. V2 does not contain a predictive model or live data.</p>'+
@@ -189,7 +189,7 @@ function riskCalc(){
  report("riskResult",'<div class="divider"></div><div class="grid">'+metric("Max planned shares",String(q),"Whole shares under both limits")+
  metric("Estimated deployed",money(q*e*(1+FEE_RATE)),"Includes illustrative buy fee")+
  metric("Planned loss",money(expected),"Assumes exit at chosen price","warn")+
- metric("Gap stress loss",money(stressLoss),"Exit '+money(stressExit)+' rather than '+money(x),"negative")+'</div>'+
+ metric("Gap stress loss",money(stressLoss),"Exit "+money(stressExit)+" rather than "+money(x),"negative")+'</div>'+
  row("Risk budget",money(c*r/100))+row("Estimated reward at target",money(reward))+row("Reward : planned risk",rr.toFixed(2)+" : 1")+
  '<div class="note">A sudden move may produce worse losses than this chosen stress scenario. Fees here are illustrative and omit real taxes and slippage.</div>');
 }
